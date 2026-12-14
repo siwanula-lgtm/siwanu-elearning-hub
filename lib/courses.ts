@@ -210,3 +210,6 @@ export const instructor = {
   email: "siwanu.la@ksu.ac.th",
   lineId: "mechatronicttor",
 };
+
+/** รหัสรายการไม่ซ้ำของการ์ดแต่ละใบ (ใช้นับคลิก) เช่น EN-132-006-motor */
+export const courseKey = (c: Course) => `${c.code}-${c.category}`;

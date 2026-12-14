@@ -5,7 +5,9 @@ import {
   Search, BookOpen, ExternalLink, Moon, Sun, Mail, MessageCircle, GraduationCap,
   Layers, ClipboardList, Cpu, Bot, Gauge, Cog, BarChart3, Info, X, Server,
 } from "lucide-react";
-import { courses, categories, programs, instructor, type Category, type Program, type Course } from "@/lib/courses";
+import { courses, categories, programs, instructor, courseKey, type Category, type Program, type Course } from "@/lib/courses";
+import VisitCounter from "./VisitCounter";
+import { trackClick } from "./VisitTracker";
 
 const catIcon: Record<Category, typeof Cpu> = { plc: Cog, motor: Gauge, sensor: Cpu, robot: Bot };
 const catColor: Record<Category, string> = {
@@ -56,6 +58,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 
 function CourseCard({ c }: { c: Course }) {
   const Icon = catIcon[c.category];
+  const go = () => trackClick(courseKey(c));
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-gray-300 dark:bg-gray-900 dark:ring-gray-800 dark:hover:ring-gray-700">
       <div className={`h-1 ${catBar[c.category]}`} />
@@ -96,18 +99,19 @@ function CourseCard({ c }: { c: Course }) {
                 href={c.url}
                 target="_blank"
                 rel="noopener"
+                onClick={go}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200"
               >
                 <BookOpen size={16} /> เข้าสู่บทเรียน <ExternalLink size={13} className="opacity-60" />
               </a>
               <div className="mt-2 flex justify-center gap-4 text-xs text-gray-500 dark:text-gray-400">
-                <a href={`${c.url}/course-info`} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-gray-900 dark:hover:text-white">
+                <a href={`${c.url}/course-info`} target="_blank" rel="noopener" onClick={go} className="inline-flex items-center gap-1 hover:text-gray-900 dark:hover:text-white">
                   <Info size={12} /> ข้อมูลรายวิชา
                 </a>
-                <a href={`${c.url}/exam/pre/01`} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-gray-900 dark:hover:text-white">
+                <a href={`${c.url}/exam/pre/01`} target="_blank" rel="noopener" onClick={go} className="inline-flex items-center gap-1 hover:text-gray-900 dark:hover:text-white">
                   <ClipboardList size={12} /> แบบทดสอบ
                 </a>
-                <a href={`${c.url}/stats`} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-gray-900 dark:hover:text-white">
+                <a href={`${c.url}/stats`} target="_blank" rel="noopener" onClick={go} className="inline-flex items-center gap-1 hover:text-gray-900 dark:hover:text-white">
                   <BarChart3 size={12} /> สถิติ
                 </a>
               </div>
@@ -229,8 +233,12 @@ export default function Hub() {
           </div>
         )}
 
+        <div className="mt-14">
+          <VisitCounter />
+        </div>
+
         {/* วิธีใช้งาน */}
-        <section className="mt-14 grid gap-5 md:grid-cols-3">
+        <section className="mt-6 grid gap-5 md:grid-cols-3">
           {[
             ["1. เลือกรายวิชา", "ค้นหาด้วยรหัสวิชาหรือชื่อวิชา หรือกรองตามหมวดและหลักสูตร แล้วกด “เข้าสู่บทเรียน”"],
             ["2. ทำแบบทดสอบก่อนเรียน", "เริ่มแต่ละหน่วยด้วยแบบทดสอบก่อนเรียน แล้วศึกษาใบความรู้และแผนการเรียนรู้"],

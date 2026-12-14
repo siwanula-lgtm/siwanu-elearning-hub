@@ -5,6 +5,7 @@ import "@fontsource/prompt/500.css";
 import "@fontsource/prompt/600.css";
 import "@fontsource/prompt/700.css";
 import "./globals.css";
+import VisitTracker from "@/components/VisitTracker";
 
 export const metadata: Metadata = {
   title: "สื่อการสอนออนไลน์ อาจารย์ศิวณุ เหล่าบุตรสา | Siwanu e-Learning Hub",
@@ -22,7 +23,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="font-prompt text-gray-800 antialiased dark:text-gray-200">{children}</body>
+      <body className="font-prompt text-gray-800 antialiased dark:text-gray-200">
+        <VisitTracker />
+        {children}
+      </body>
     </html>
   );
 }
