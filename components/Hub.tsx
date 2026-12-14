@@ -104,7 +104,7 @@ function CourseCard({ c }: { c: Course }) {
                 <a href={`${c.url}/course-info`} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-gray-900 dark:hover:text-white">
                   <Info size={12} /> ข้อมูลรายวิชา
                 </a>
-                <a href={`${c.url}/exam/pre/1`} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-gray-900 dark:hover:text-white">
+                <a href={`${c.url}/exam/pre/01`} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-gray-900 dark:hover:text-white">
                   <ClipboardList size={12} /> แบบทดสอบ
                 </a>
                 <a href={`${c.url}/stats`} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-gray-900 dark:hover:text-white">
