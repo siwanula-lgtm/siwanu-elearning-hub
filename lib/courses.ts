@@ -208,5 +208,5 @@ export const instructor = {
   faculty: "คณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม",
   university: "มหาวิทยาลัยกาฬสินธุ์",
   email: "siwanu.la@ksu.ac.th",
-  contactId: "mechatronicttor",
+  lineId: "mechatronicttor",
 };

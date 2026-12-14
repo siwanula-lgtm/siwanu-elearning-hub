@@ -278,9 +278,9 @@ export default function Hub() {
             <a href={`mailto:${instructor.email}`} className="inline-flex items-center gap-2 rounded-lg px-3 py-2 ring-1 ring-gray-200 hover:bg-gray-50 dark:ring-gray-700 dark:hover:bg-gray-800">
               <Mail size={15} /> {instructor.email}
             </a>
-            <span className="inline-flex items-center gap-2 rounded-lg px-3 py-2 ring-1 ring-gray-200 dark:ring-gray-700">
-              <MessageCircle size={15} /> {instructor.contactId}
-            </span>
+            <a href={`https://line.me/ti/p/~${instructor.lineId}`} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-lg px-3 py-2 ring-1 ring-gray-200 hover:bg-gray-50 dark:ring-gray-700 dark:hover:bg-gray-800">
+              <MessageCircle size={15} className="text-[#06C755]" /> Line: {instructor.lineId}
+            </a>
           </div>
         </div>
       </footer>
